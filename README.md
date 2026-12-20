@@ -72,6 +72,22 @@ Use your own language. The core instructions and reference notes are written in 
 
 The skill consists of instructions and examples. It has no backend, API key requirement, or executable installer of its own. Your agent handles the conversation and any file access. The skill asks it to write only on explicit request and to keep personal notes out of this repository. With no private destination specified, it returns Markdown in chat.
 
+Pick the map in the walking example and ask for just the method. With no destination, you get a note you can copy.
+
+```md
+### Keep only the pauses
+
+From a walk with a dog.
+
+1. Choose a continuous action.
+2. Mark the places it stops.
+3. Remove the connecting line and compare the remaining marks.
+
+Try it at rehearsal. Mark each place where two musicians wait for each other.
+```
+
+[Eight sample responses](evals/responses.md) show how the answer changes when you ask for one question, three ideas or a closer look at the third idea.
+
 ## Explore
 
 - [15 ways to change the question](skills/tsukurikata/references/lenses.md)
