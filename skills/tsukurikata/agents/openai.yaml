@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tsukurikata · 作り方の作り方"
+  short_description: "Find five ideas and a creative method in an everyday detail"
+  default_prompt: "$tsukurikata My dog stops at the same pole every morning. What could I make from that?"

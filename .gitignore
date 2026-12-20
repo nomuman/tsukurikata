@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+*.local.md
+作り方の作り方-発想帖.md
+tsukurikata-notebook.md
+node_modules/
+.agents/
+.claude/
+.codex/
+skills-lock.json
