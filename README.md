@@ -34,6 +34,19 @@ The method is **collect only the pauses**. Pick a continuous activity, mark wher
 
 </details>
 
+<details>
+<summary><strong>Follow idea 3 through a correction</strong></summary>
+
+> Go further with #3. I want to try it empty-handed.
+
+Each time the dog stops, look for one detail you have never seen. Tomorrow, look for it again. If it has disappeared, that counts as tomorrow’s discovery.
+
+> Wait, I stop first. The dog waits for me.
+
+Remember one thing that caught your eye when you stopped. On the walk back, see how far away you can spot it without breaking stride.
+
+</details>
+
 ## Install
 
 With the [Skills CLI](https://github.com/vercel-labs/skills), run this in your project and select your agent.
@@ -86,7 +99,7 @@ From a walk with a dog.
 Try it at rehearsal. Mark each place where two musicians wait for each other.
 ```
 
-[Eight sample responses](evals/responses.md) show how the answer changes when you ask for one question, three ideas or a closer look at the third idea.
+[Ten sample responses](evals/responses.md) show how the answer changes when you ask for one question, three ideas or a closer look at the third idea.
 
 ## Explore
 

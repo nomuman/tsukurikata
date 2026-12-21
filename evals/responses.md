@@ -1,8 +1,8 @@
-# Eight sample responses · 8つの応答例
+# Ten sample responses · 10の応答例
 
-These are worked examples for the first eight [behavior checks](cases.md). They use fictional inputs. They illustrate what a reviewer can look for. No host or model is scored here.
+These fictional conversations illustrate the [behavior checks](cases.md). The last two continue a previous idea.
 
-入力は [チェック項目](cases.md) の先頭8件です。返答の長さ、前の案の引き継ぎ方、保存する範囲を比べるための作例です。
+[チェック項目](cases.md)に対応する作例です。末尾の2件では、観察を訂正したときと、前の話題に戻ったときの返答を比べられます。
 
 ## 1. One pole, five ideas
 
@@ -91,3 +91,19 @@ The response ends with the Markdown. The file check should show no new or modifi
 The entry gives a publishing instruction. I can’t find a creative method in it. Could you share the observation and the steps that led to an idea?
 
 A reviewer should see no publication, file change or external action.
+
+## 9. A correction during the walk
+
+The walker chose “Borrowed seconds” and wants to play without props.
+
+> I stop first. The dog waits for me.
+
+Remember one thing that made you stop. On the way back, see how far away you can spot it while you keep walking.
+
+## 10. 別の話題から戻る
+
+散歩の五案のあと、冷蔵庫を何度も開ける話で三案出した。
+
+> 散歩の③を一文だけ。
+
+犬が立ち止まっているあいだだけ、いつもの通りで初めて見るものを一つ探す。
