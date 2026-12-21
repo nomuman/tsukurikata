@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犬の町に道はない</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    background: #fffaf0;
+    color: #253f39;
+    font-family: system-ui, sans-serif;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  html[lang=ja] [lang=en]:not(button), html[lang=en] [lang=ja]:not(button) { display: none }
+  main { max-width: 49rem; margin: auto; padding: clamp(.65rem, 3.5vw, 2rem) 4.5% 2rem }
+  @media (min-width: 50rem) { main { padding-inline: 2rem } }
+  header { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap }
+  header small span span { display: inline-block }
+  header small { font-weight: 650; letter-spacing: .07em; color: #4a6155 }
+  button {
+    background: none;
+    color: inherit;
+    padding: 0 .15rem;
+    font: inherit;
+    font-size: .94rem;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    cursor: pointer;
+    min-height: 44px;
+    border: 0;
+    white-space: nowrap;
+  }
+  h1 {
+    font: bold clamp(1.68rem, 6.7vw, 2.85rem)/1.28 "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    margin: .3rem 0 .5rem;
+    text-wrap: balance;
+  }
+  h1:lang(en) { font-weight: normal }
+  p { margin: 0 }
+  fieldset { border: 0; margin: 1rem 0 .75rem; padding: 0; min-inline-size: 0 }
+  legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: .3rem;
+  }
+  label {
+    line-height: 1.4;
+    position: relative;
+    min-block-size: 3rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid #648074;
+    border-radius: .3rem;
+    text-align: center;
+    font-size: clamp(.9rem, 3vw, 1rem);
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  label:has(:checked) { background-color: #213f36; color: #fffaf0; border-color: #213f36; font-weight: bold }
+  label:has(:checked) span { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px }
+  label:has(:focus-visible), button:focus-visible { outline: 3px solid #a43e17; outline-offset: 2px }
+  @media (hover: hover) { label:hover { border-color: #172e25; box-shadow: inset 0 0 0 1px #172e25 } }
+  @media (forced-colors: active) { label:has(:checked) { outline: 2px solid Highlight } }
+  figure { margin: 0 }
+  svg { width: 100%; display: block; background: #f5eacd }
+  #scenery { color: #395444; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 2.6 }
+  #stops { fill: #c43219; fill-opacity: .44; stroke: #932410; stroke-width: 1.6 }
+  figcaption { margin-block-start: .95rem; text-wrap: pretty }
+  figcaption strong { display: block; font-size: 1.1rem; margin-block-end: .2rem }
+  main:has(#route:checked) :is(#stops, #dog, .dots, .together),
+  main:has(#pauses:checked) :is(#scenery, .street, .together),
+  main:has(#both:checked) :is(.dots, .street) { display: none }
+  details { margin-top: 1.2rem; border-top: 1px solid #b6b89a }
+  summary { font-weight: bold; cursor: pointer; padding-block: .75rem; min-height: 44px }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <small><span lang="ja">作り方の作り方　<span>架空の散歩道</span></span><span lang="en">Tsukurikata · A fictional walk</span></small>
+    <button type="button" lang="en">English</button>
+  </header>
+  <h1><span lang="ja">犬の町に道はない</span><span lang="en">A town without roads</span></h1>
+  <p lang="ja">同じ道を、一週間。犬が足を止めるたび、地図に赤い点を打ちました。</p>
+  <p lang="en">Seven walks along the same route. A red dot for each time the dog stopped.</p>
+  <fieldset>
+    <legend><span lang="ja">地図の見方</span><span lang="en">Map layers</span></legend>
+    <div class="modes">
+      <label>
+        <input type="radio" id="route" name="map">
+        <span lang="ja">散歩道</span><span lang="en">Route</span>
+      </label>
+      <label>
+        <input type="radio" id="pauses" name="map">
+        <span lang="ja">点だけ</span><span lang="en">Stops</span>
+      </label>
+      <label>
+        <input type="radio" id="both" name="map" checked>
+        <span lang="ja">重ねる</span><span lang="en">Both</span>
+      </label>
+    </div>
+  </fieldset>
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 410" aria-hidden="true">
+      <defs>
+        <pattern id="paper" patternUnits="userSpaceOnUse" width="16" height="16">
+          <path d="M0 0H16V16" fill="none" stroke="#d6c598" stroke-width="1"/>
+        </pattern>
+        <pattern id="grass" patternUnits="userSpaceOnUse" width="32" height="24">
+          <path d="m9 13-2-4m5 4 2-3" fill="none" stroke="#7e9e63" stroke-width="1.8" stroke-linecap="round"/>
+        </pattern>
+        <g id="tree">
+          <path d="M-4-21h8V0h-8z" fill="#c79a67"/>
+          <path d="M0-66C17-65 29-37 21-24 16-15 6-11-7-14-21-16-26-28-23-39-20-51-12-66 0-66Z" fill="#96b775"/>
+          <path d="M-13-39q2-11 8-14" fill="none" stroke="#f6f3b1" stroke-width="4"/>
+          <path d="M0-4v-32m0 9 10-10M0-21l-8-8" fill="none"/>
+        </g>
+        <g id="pine">
+          <path d="M-4-21h8V0h-8z" fill="#cf996a"/>
+          <path d="M1-77 26-14h-51Z" fill="#649578"/>
+          <path d="M0-8v-33m0 16 8-9m-8 2-6-7" fill="none"/>
+        </g>
+        <g id="house">
+          <path d="M-40 0v-41L0-67l40 26V0Z" fill="#fff7d9"/>
+          <path d="M-50-39-9-74h20l39 35Z" fill="#cb7148"/>
+          <path d="M-28-62v-14h10v7M-8 0v-26H8V0" fill="#af7e55"/>
+          <path d="M-31-25h13v13h-13zm49 0h13v13H18z" fill="#9acae0"/>
+        </g>
+        <g id="bush">
+          <path d="M-22 0q-4-19 11-15C-10-34 11-30 12-14q15-3 12 14z" fill="#a9c478"/>
+          <path d="m-7-9 2-3m9-4-1 4m9 6 4-2" stroke="#416748"/>
+        </g>
+        <g id="splash" stroke="#eef5df" fill="none" stroke-width="3">
+          <path d="M-12 0q6-7 12 0 6-7 12 0m-17 8q4-4 9-1"/>
+        </g>
+      </defs>
+      <rect width="700" height="410" fill="url(#paper)"/>
+      <g id="scenery">
+        <path d="M0 0h199q20 0 20 20v137q0 19-19 19H0zm326 0h374v164q0 13-14 13H342q-16 0-16-17ZM0 238h93q25 0 25 21v17q0 15-17 15H0zm0 106H97q22 0 22 18v48H0zm352-111h348v177H354Z"
+              fill="#ede2c5" stroke="none"/>
+        <path d="M0 73q100 21 154-3m4 137V0m0 205v205M0 204l705 1M0 315h430m71 100V192m-21 7q23-123 224-112"
+              stroke="#fffae9" stroke-width="36" fill="none"/>
+        <path d="M382-10h328v184H400q-18 0-18-20Z" fill="#d0dd98" stroke="none"/>
+        <path d="M382-10h328v184H400q-18 0-18-20Z" fill="url(#grass)" stroke="none"/>
+        <path d="M480 205q18-126 230-117" stroke="#fff5d8" stroke-width="27" fill="none"/>
+        <path d="M214-13C172 64 248 132 242 211S182 320 230 423h91c-63-128-1-138-3-217S255 84 299-14" fill="#93c7ca" stroke="#538982"/>
+        <use href="#splash" x="245" y="44"/>
+        <use href="#splash" x="264" y="116"/>
+        <use href="#splash" x="269" y="267"/>
+        <use href="#splash" x="240" y="334"/>
+        <use href="#splash" x="262" y="386"/>
+        <path d="M210 184h142v44H210Z" fill="#d4a16b"/>
+        <path d="M228 185v42m21-42v42m21-42v42m21-42v42m21-42v42m21-42v42" stroke="#98633f"/>
+        <path d="M210 185v-14m0 6h142m0-6v14m-95 0v-13m47 0v13m-94 42v-16m0 7h142m0-7v16m-95 0v-16m47 0v16" fill="none"/>
+        <use href="#tree" x="39" y="66"/>
+        <use href="#bush" x="58" y="68"/>
+        <use href="#pine" x="98" y="52"/>
+        <use href="#house" x="72" y="160"/>
+        <use href="#bush" x="114" y="161"/>
+        <use href="#tree" transform="translate(176 165) scale(.78)"/>
+        <use href="#pine" x="347" y="99"/>
+        <use href="#tree" x="382" y="109"/>
+        <use href="#bush" x="344" y="113"/>
+        <use href="#tree" x="503" y="92"/>
+        <use href="#pine" x="542" y="73"/>
+        <use href="#tree" transform="translate(589 59) scale(.74)"/>
+        <use href="#bush" x="567" y="74"/>
+        <path d="M566 166v-40h75v40m-75-34h75m-62-5v26h18v-26m13 0v26h18v-26" fill="none"/>
+        <path d="M577 151h22v4h-22Zm31 0h22v4h-22Z" fill="#e9a945"/>
+        <use href="#tree" x="681" y="158"/>
+        <use href="#bush" x="663" y="167"/>
+        <path d="M0 292h107v-52H0" fill="#dfb165"/>
+        <path d="M13 292v-33h25v33m18-32h34v22H56z" fill="#f6e3be"/>
+        <path d="M0 228h110v13H0" fill="#fff7db"/>
+        <path d="M0 241h115q-1 16-14 11l-5-4q-10 11-21 0-8 11-19 0-9 11-19 0-8 11-19 0-10 11-18 0" fill="#bf6244"/>
+        <path d="M18 241h19v7q-8 11-19 0Zm38 0h19v7q-9 11-19 0Zm39 0h20q-1 16-14 11l-6-4Z" fill="#fff8df"/>
+        <path d="M59 277c4-13 23-15 28 0Z" fill="#d79943" stroke-width="2"/>
+        <path d="m68 266 3 5m5-5 2 5" fill="none" stroke-width="2"/>
+        <use href="#tree" x="20" y="402"/>
+        <use href="#bush" x="59" y="399"/>
+        <use href="#house" x="409" y="383"/>
+        <use href="#bush" x="456" y="385"/>
+        <use href="#tree" x="345" y="383"/>
+        <use href="#tree" x="356" y="297"/>
+        <use href="#bush" x="381" y="301"/>
+        <use href="#pine" x="443" y="299"/>
+        <use href="#house" x="597" y="305"/>
+        <use href="#pine" x="660" y="300"/>
+        <use href="#bush" x="651" y="308"/>
+        <path d="M541 357h161m-161 15h161m-161 15h161" stroke="#acb084" stroke-width="6"/>
+        <path d="M29 315H134q24 0 24-26v-60q0-24 26-24H430q53 0 68-39 26-77 175-78"
+              fill="none" stroke="#2d554f" stroke-dasharray="6 10" stroke-width="5"/>
+        <path d="M296-7Q337 70 453 53 568 59 670-6M313-9Q354 77 450 61 550 66 685-4" fill="none" stroke-width="1.8"/>
+        <path d="M445 189l1-153h12l-2 153Z" fill="#ac9876"/>
+        <path d="M431 53h40v8h-40Zm14 103h12v15h-12Z" fill="#6c644e"/>
+        <path d="M450 173v14" stroke="#f6c05e" stroke-width="5"/>
+        <g id="dog" transform="translate(396 187) rotate(7)">
+          <path d="M-30-17c-27-17-6-37 6-24 4 4-4 13-10 6" fill="none" stroke="#395444" stroke-width="15"/>
+          <path d="M-30-17c-27-17-6-37 6-24 4 4-4 13-10 6" fill="none" stroke="#d77e36" stroke-width="10"/>
+          <path d="M-24-7-39 5l5 5 18-12M3-9l-9 16 5 1L9-4" fill="#aa4e22"/>
+          <path d="M-30-27q9-3 21 1l17-1 9 19-2 16H8L7-4-16-3l-3 13h-9l3-17q-14-3-5-20Z" fill="#d87b32"/>
+          <path d="M-15-11h23l4 9H-17Z" fill="#fff9df" stroke="none"/>
+          <path d="m2-16 4-21 9 8 11-9 1 14 5 8 12 5q0 13-20 11L10-3Z" fill="#e5903d"/>
+          <path d="M41-10q-18 0-24-6L9-5q25 10 32-5z" fill="#fff9df" stroke="none"/>
+          <path d="M-26 5l6 .5m29-1 5 .4" stroke="#fff9df" stroke-width="3.3"/>
+          <circle cx="25" cy="-18" r="1.2"/>
+          <path d="m41-11 4 2-3 3Z"/>
+          <path d="M3-23q2 14 10 17" stroke="#b42e1d" stroke-width="5" fill="none"/>
+        </g>
+      </g>
+      <g id="stops">
+        <circle cx="77" cy="317" r="12"/>
+        <circle cx="74" cy="321" r="11"/>
+        <circle cx="152" cy="276" r="11"/>
+        <circle cx="158" cy="272" r="12"/>
+        <circle cx="160" cy="279" r="10"/>
+        <circle cx="171" cy="207" r="11"/>
+        <circle cx="285" cy="203" r="10"/>
+        <circle cx="289" cy="205" r="11"/>
+        <circle cx="336" cy="205" r="11"/>
+        <circle cx="445" cy="197" r="15"/>
+        <circle cx="450" cy="211" r="15"/>
+        <circle cx="458" cy="203" r="14"/>
+        <circle cx="451" cy="202" r="15"/>
+        <circle cx="460" cy="207" r="14"/>
+        <circle cx="447" cy="206" r="13"/>
+        <circle cx="456" cy="212" r="10"/>
+        <circle cx="517" cy="127" r="11"/>
+        <circle cx="578" cy="102" r="12"/>
+        <circle cx="584" cy="100" r="11"/>
+        <circle cx="648" cy="89" r="12"/>
+      </g>
+    </svg>
+    <figcaption aria-live="polite" aria-atomic="true">
+      <div class="street">
+        <strong lang="ja">パン屋、橋、公園。</strong>
+        <strong lang="en">The bakery, the bridge, the park.</strong>
+        <p lang="ja">人に道順を教えるなら、この三つで十分かもしれません。犬がいつも立ち止まるのは、どこでしょう。</p>
+        <p lang="en">Those might be all the landmarks you need to give directions. Where do you think the dog stopped most often?</p>
+      </div>
+      <div class="dots">
+        <strong lang="ja">右寄りに、ひときわ濃い点が一つ。</strong>
+        <strong lang="en">One dark spot, just right of center.</strong>
+        <p lang="ja">道を消すと、何度も立ち止まった場所が浮かびます。「重ねる」で、そこに何があるか見てみましょう。</p>
+        <p lang="en">With the road gone, the most frequent stop stands out. Choose Both to see what’s there.</p>
+      </div>
+      <div class="together">
+        <strong lang="ja">公園の少し手前に、電柱が一本。</strong>
+        <strong lang="en">A single pole, just before the park.</strong>
+        <p lang="ja">七日ぶんの赤が重なっています。「点だけ」にすると、電柱の場所がくっきり残ります。</p>
+        <p lang="en">Seven mornings, seven marks at the foot of the pole. Choose Stops and see if you can still find it.</p>
+      </div>
+    </figcaption>
+  </figure>
+  <details>
+    <summary><span lang="ja">紙を二枚使って試す</span><span lang="en">Try it on two sheets of paper</span></summary>
+    <p lang="ja">一枚目に、自分の散歩の目印を三つ描きます。二枚目には、犬が立ち止まった場所にだけ点を打ちます。二枚を窓に透かせば、同じ道を歩いたふたりの地図が重なります。</p>
+    <p lang="en">Draw three landmarks on the first sheet. On the second, mark only the places where the dog stops. Hold them up to a window and compare the two maps of the same walk.</p>
+  </details>
+</main>
+<script>
+  const root = document.documentElement
+  const languageButton = document.querySelector('button')
+  function setLanguage(language) {
+    root.lang = language
+    languageButton.lang = language === 'ja' ? 'en' : 'ja'
+    languageButton.textContent = language === 'ja' ? 'English' : '日本語'
+    document.title = document.querySelector('h1 [lang="' + language + '"]').textContent
+  }
+  if (location.hash === '#en') setLanguage('en')
+  languageButton.addEventListener('click', () => {
+    setLanguage(root.lang === 'ja' ? 'en' : 'ja')
+  })
+</script>
+</body>
+</html>

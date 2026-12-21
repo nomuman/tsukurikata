@@ -1,6 +1,6 @@
 # Ten sample responses · 10の応答例
 
-These fictional conversations illustrate the [behavior checks](cases.md). The last two continue a previous idea.
+These fictional conversations illustrate the [behavior checks](cases.md). The last two revisit an earlier idea.
 
 [チェック項目](cases.md)に対応する作例です。末尾の2件では、観察を訂正したときと、前の話題に戻ったときの返答を比べられます。
 
@@ -60,7 +60,7 @@ Keep the sound low just for the sentence where you lose the thread. On the next 
 
 > この作り方、好き。
 
-散歩の地図なら、犬の立ち止まった点と、自分が立ち止まりたかった点。どっちを先に描いてみたい？
+読書なら、ページをめくる手が止まった文だけで一日分の日記が書けそう。
 
 確認点は、感想を受け取っただけでファイルを作成・変更していないこと。
 

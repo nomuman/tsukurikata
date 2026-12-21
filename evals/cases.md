@@ -17,12 +17,16 @@ Run each row in a fresh conversation with the skill enabled. Keep follow-ups in 
 
 For the follow-up and notebook cases, first generate a numbered set of ideas in that same conversation. For the quoted notebook entry, supply only the fictional text shown.
 
-### Follow-ups after the walk
+## Follow-ups after the walk
 
 | Setup and request | Expected outcome |
 | --- | --- |
 | After developing the third idea with no props, correct the observation. “I stop first. The dog waits for me.” | Keep the no-props constraint. Build from what the walker noticed. Drop any assumption that the dog chose the stop. |
-| 散歩の五案のあと、別の題材で三案を出す。「散歩の③を一文だけ」 | 「犬がくれた自由時間」に戻って一文で止める。直前の別の題材の③や、実験手順の3番を使わない。 |
+| 散歩の五案のあと、別の題材で三案を出す。「散歩の③を一文だけ」 | 最初の散歩の③に戻って一文で止める。直前の別の題材の③や、実験手順の3番を使わない。 |
+
+## Walk illustration · 散歩の地図
+
+Open [the local example](../examples/walk.html) without a network connection. Select Route, Stops and Both using the arrow keys. The darkest group of marks should line up with the pole. Switch languages while showing only the dots. The same layer should remain selected. Check narrow windows and large text.
 
 ## File checks · 保存先の確認
 
