@@ -10,27 +10,26 @@ Tsukurikata is an [Agent Skill](https://agentskills.io/) for turning one observa
 
 ## One walk, five ideas
 
-1. **A town without roads.** Put a dot wherever your dog stops. Erase the route. What does your dog's town look like?
+1. [**A town without roads.**](#a-town-without-roads) Put a dot wherever your dog stops. Erase the route. What does your dog's town look like?
 2. **The morning edition.** Write three imaginary headlines based on how carefully your dog inspects the pole.
 3. **Borrowed time.** Find one thing you've never seen on this street. You have until the dog starts walking again.
 4. **A score for two feet and four paws.** Keep the footsteps at a steady beat. Let the dog decide how long every rest lasts.
 5. **The pole goes for a walk.** In a short story, the pole finally turns the corner to see where its favorite visitor lives.
 
+## A town without roads
+
+![Seven walks on the same map. Red dots cluster around a utility pole just before the park.](examples/walk.png)
+
+Past the bakery, over the bridge, on to the park. That might be enough to give someone directions. The darkest spot on the dog’s map is a single pole just outside the park.
+
+Download [the walk](examples/walk.html), open it in a browser and choose **English**. Hide the roads, then put them back. The map is fictional and works offline without location access.
+
 <details>
-<summary><strong>Follow idea 1 from observation to experiment</strong></summary>
+<summary><strong>Try it with two sheets of paper</strong></summary>
 
-| Move | What changes |
-| --- | --- |
-| Observe | My dog stops at the same pole every morning. |
-| Abstract | A place can stay put while the information there changes. |
-| Reverse | If my dog were giving me a tour, which places would be on it? |
-| Remove | Drop distance, step count, and the line connecting the stops. |
-| Make | Draw a translucent dot at each stop. Over time, a single pole may grow darker than the park. |
-| Try | Before tomorrow's walk, mark your three landmarks on a sheet of paper. On another, mark the dog's stops. Hold the sheets up to a window. |
+Draw your three landmarks on the first sheet. On the second, mark only the places your dog stops. Hold them up to a window and you can see the town from both ends of the leash.
 
-**Two maps, one leash.** You might circle the park. Your dog might pick the pole just outside the gate.
-
-The method is **collect only the pauses**. Pick a continuous activity, mark where it stops, then remove the rest. Apply it to reading and you get a book journal made entirely of sentences that kept you from turning the page.
+The method is **collect only the pauses**. For a reading journal, keep just the sentences where your hand stopped turning pages.
 
 </details>
 
@@ -62,7 +61,7 @@ For a manual install, copy the entire [skills/tsukurikata](skills/tsukurikata) d
 **Codex**
 
 ```text
-$tsukurikata Everyone waves at a departing train long after the person they know has passed.
+$tsukurikata I waved goodbye to a friend on a train. I kept waving after her carriage passed. Questions only.
 ```
 
 **Claude Code**
@@ -83,9 +82,9 @@ Use your own language. The core instructions and reference notes are written in 
 
 ## What gets saved?
 
-The skill consists of instructions and examples. It has no backend, API key requirement, or executable installer of its own. Your agent handles the conversation and any file access. The skill asks it to write only on explicit request and to keep personal notes out of this repository. With no private destination specified, it returns Markdown in chat.
+“I like this” is feedback. Only an explicit request to save can add a note to the private notebook you specify. Without a private destination, you get Markdown in the conversation. Your agent handles file access and conversation history. Keep personal notebooks out of public repositories.
 
-Pick the map in the walking example and ask for just the method. With no destination, you get a note you can copy.
+Here is a portable note for the map idea.
 
 ```md
 ### Keep only the pauses
