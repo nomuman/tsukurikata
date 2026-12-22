@@ -96,11 +96,11 @@
 <main>
   <header>
     <small><span lang="ja">作り方の作り方　<span>架空の散歩道</span></span><span lang="en">Tsukurikata · A fictional walk</span></small>
-    <button type="button" lang="en">English</button>
+    <button hidden type="button" lang="en">English</button>
   </header>
   <h1><span lang="ja">犬の町に道はない</span><span lang="en">A town without roads</span></h1>
-  <p lang="ja">同じ道を、一週間。犬が足を止めるたび、地図に赤い点を打ちました。</p>
-  <p lang="en">Seven walks along the same route. A red dot for each time the dog stopped.</p>
+  <p lang="ja">赤い点は、犬が足を止めた場所。</p>
+  <p lang="en">A red dot for each time the dog stopped.</p>
   <fieldset>
     <legend><span lang="ja">地図の見方</span><span lang="en">Map layers</span></legend>
     <div class="modes">
@@ -251,29 +251,23 @@
     </svg>
     <figcaption aria-live="polite" aria-atomic="true">
       <div class="street">
-        <strong lang="ja">パン屋、橋、公園。</strong>
-        <strong lang="en">The bakery, the bridge, the park.</strong>
-        <p lang="ja">人に道順を教えるなら、この三つで十分かもしれません。犬がいつも立ち止まるのは、どこでしょう。</p>
-        <p lang="en">Those might be all the landmarks you need to give directions. Where do you think the dog stopped most often?</p>
+        <strong lang="ja">パン屋、橋、公園。犬はどこで止まった？</strong>
+        <strong lang="en">Bakery, bridge, park. Where did the dog stop?</strong>
       </div>
       <div class="dots">
-        <strong lang="ja">右寄りに、ひときわ濃い点が一つ。</strong>
-        <strong lang="en">One dark spot, just right of center.</strong>
-        <p lang="ja">道を消すと、何度も立ち止まった場所が浮かびます。「重ねる」で、そこに何があるか見てみましょう。</p>
-        <p lang="en">With the road gone, the most frequent stop stands out. Choose Both to see what’s there.</p>
+        <strong lang="ja">右寄りに、七つの点が重なる。</strong>
+        <strong lang="en">Seven dots overlap just right of center.</strong>
       </div>
       <div class="together">
-        <strong lang="ja">公園の少し手前に、電柱が一本。</strong>
-        <strong lang="en">A single pole, just before the park.</strong>
-        <p lang="ja">七日ぶんの赤が重なっています。「点だけ」にすると、電柱の場所がくっきり残ります。</p>
-        <p lang="en">Seven mornings, seven marks at the foot of the pole. Choose Stops and see if you can still find it.</p>
+        <strong lang="ja">公園の手前の電柱に、七日ぶんの赤。</strong>
+        <strong lang="en">Seven mornings, seven marks at the pole before the park.</strong>
       </div>
     </figcaption>
   </figure>
   <details>
     <summary><span lang="ja">紙を二枚使って試す</span><span lang="en">Try it on two sheets of paper</span></summary>
-    <p lang="ja">一枚目に、自分の散歩の目印を三つ描きます。二枚目には、犬が立ち止まった場所にだけ点を打ちます。二枚を窓に透かせば、同じ道を歩いたふたりの地図が重なります。</p>
-    <p lang="en">Draw three landmarks on the first sheet. On the second, mark only the places where the dog stops. Hold them up to a window and compare the two maps of the same walk.</p>
+    <p lang="ja">一枚には道の目印を三つ。もう一枚には犬が止まった場所を点で。二枚を重ねて窓に透かしてみてください。</p>
+    <p lang="en">Draw three landmarks on one sheet. Mark the dog’s stops on the other. Hold both up to a window.</p>
   </details>
 </main>
 <script>
@@ -285,10 +279,25 @@
     languageButton.textContent = language === 'ja' ? 'English' : '日本語'
     document.title = document.querySelector('h1 [lang="' + language + '"]').textContent
   }
-  if (location.hash === '#en') setLanguage('en')
+  function readView() {
+    const view = /^#(ja|en)(?:-(route|pauses))?$/.exec(location.hash)
+    setLanguage(view?.[1] ?? 'ja')
+    document.getElementById(view?.[2] ?? 'both').checked = true
+  }
+  function saveView() {
+    const layer = document.querySelector('input:checked').id
+    const suffix = layer === 'both' ? '' : '-' + layer
+    history.replaceState(null, '', '#' + root.lang + suffix)
+  }
+
+  readView()
+  window.addEventListener('hashchange', readView)
+  document.querySelector('fieldset').addEventListener('change', saveView)
   languageButton.addEventListener('click', () => {
     setLanguage(root.lang === 'ja' ? 'en' : 'ja')
+    saveView()
   })
+  languageButton.hidden = false
 </script>
 </body>
 </html>

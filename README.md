@@ -20,9 +20,7 @@ Tsukurikata is an [Agent Skill](https://agentskills.io/) for turning one observa
 
 ![Seven walks on the same map. Red dots cluster around a utility pole just before the park.](examples/walk.png)
 
-Past the bakery, over the bridge, on to the park. That might be enough to give someone directions. The darkest spot on the dog’s map is a single pole just outside the park.
-
-Download [the walk](examples/walk.html), open it in a browser and choose **English**. Hide the roads, then put them back. The map is fictional and works offline without location access.
+Download [the map](examples/walk.html), open it and choose **English** → **Stops**. The URL keeps the language and layer. The town is fictional. The map works offline without location access.
 
 <details>
 <summary><strong>Try it with two sheets of paper</strong></summary>
@@ -84,7 +82,8 @@ Use your own language. The core instructions and reference notes are written in 
 
 “I like this” is feedback. Only an explicit request to save can add a note to the private notebook you specify. Without a private destination, you get Markdown in the conversation. Your agent handles file access and conversation history. Keep personal notebooks out of public repositories.
 
-Here is a portable note for the map idea.
+<details>
+<summary>Notebook entry for idea 1</summary>
 
 ```md
 ### Keep only the pauses
@@ -97,6 +96,8 @@ From a walk with a dog.
 
 Try it at rehearsal. Mark each place where two musicians wait for each other.
 ```
+
+</details>
 
 [Ten sample responses](evals/responses.md) show how the answer changes when you ask for one question, three ideas or a closer look at the third idea.
 

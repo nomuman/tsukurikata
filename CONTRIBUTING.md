@@ -13,6 +13,8 @@ From the repository root, check that the CLI finds one skill.
 npx skills add . --list
 ```
 
+For changes to [the map](examples/walk.html), run `node --test tests/walk.cjs` from the repository root with Playwright, Chromium and WebKit installed. The map itself needs only a browser.
+
 ## 日本語での提案も歓迎します
 
 日常の一場面を選び、変更前と変更後で「次に同じ場面に出会ったとき、何に気づけそうか」を比べてください。新しい作り方を提案するときは、離れた二つの題材で試してみてください。
