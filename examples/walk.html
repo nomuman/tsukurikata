@@ -98,6 +98,19 @@
   main:has(#both:checked) :is(.dots, .street) { display: none }
   details { margin-top: 1.2rem; border-top: 1px solid #b6b89a }
   summary { font-weight: bold; cursor: pointer; padding-block: .75rem; min-height: 44px }
+  [hidden] { display: none !important }
+  #pin { display: none; fill: none; stroke: #154570; stroke-width: 6; paint-order: stroke }
+  .walking #scenery, .walking.reveal #stops, .walking.reveal #dog,
+  .walking #stops > g, .walking #pin[transform] { display: inline !important }
+  .walking fieldset, .walking #caption, .walking:not(.reveal) :is(#stops,#dog) { display: none !important }
+  .walking figure { margin-top: 1rem }
+  #places { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem }
+  #places button, #compare { padding-inline: .7rem; text-decoration: none; border-radius: .35rem; border: 1px solid #486050 }
+  #places button[aria-pressed=true], #compare { background: #154570; color: white }
+  #places button[aria-pressed=true]::before { content: "◇ " }
+  #meeting { font-size: 1.1rem; font-weight: 600 }
+  #compare,#meeting { margin-top: .8rem }
+  #journey { margin-top: .5rem }
 </style>
 </head>
 <body>
@@ -235,26 +248,26 @@
         </g>
       </g>
       <g id="stops">
-        <g>
+        <g id="stop-bakery">
           <circle cx="77" cy="317" r="12"/>
           <circle cx="74" cy="321" r="11"/>
         </g>
-        <g>
+        <g id="stop-bend">
           <circle cx="152" cy="276" r="11"/>
           <circle cx="158" cy="272" r="12"/>
           <circle cx="160" cy="279" r="10"/>
         </g>
-        <g>
+        <g id="stop-turn">
           <circle cx="171" cy="207" r="11"/>
         </g>
-        <g>
+        <g id="stop-bridge">
           <circle cx="285" cy="203" r="10"/>
           <circle cx="289" cy="205" r="11"/>
         </g>
-        <g>
+        <g id="stop-far">
           <circle cx="336" cy="205" r="11"/>
         </g>
-        <g>
+        <g id="stop-pole">
           <circle cx="445" cy="197" r="15"/>
           <circle cx="450" cy="211" r="15"/>
           <circle cx="458" cy="203" r="14"/>
@@ -263,19 +276,24 @@
           <circle cx="447" cy="206" r="13"/>
           <circle cx="456" cy="212" r="10"/>
         </g>
-        <g>
+        <g id="stop-gate">
           <circle cx="517" cy="127" r="11"/>
         </g>
-        <g>
+        <g id="stop-trees">
           <circle cx="578" cy="102" r="12"/>
           <circle cx="584" cy="100" r="11"/>
         </g>
-        <g>
+        <g id="stop-end">
           <circle cx="648" cy="89" r="12"/>
         </g>
       </g>
+      <g id="pin">
+        <path d="M0-25 25 0 0 25-25 0Z" stroke="#fffaf0" stroke-width="12"/>
+        <path d="M0-25 25 0 0 25-25 0Z"/>
+      </g>
     </svg>
     <figcaption>
+      <div id="caption">
       <div class="frequency" hidden>
         <label for="visits"><span lang="ja">止まった回数</span><span lang="en">Stops per place</span></label>
         <input id="visits" type="range" min="1" max="7" value="1">
@@ -295,6 +313,15 @@
           <strong lang="en">Seven mornings, seven marks at the pole before the park.</strong>
         </div>
       </div>
+      </div>
+      <div id="walk" hidden>
+        <div id="pick-place"><strong lang="ja">一度だけ、立ち止まれるなら？</strong>
+        <strong lang="en">You can stop once. Where?</strong></div>
+        <div id="places" role="group" aria-labelledby="pick-place"></div>
+        <button type="button" id="compare" hidden><span lang="ja">犬の一週間と比べる</span><span lang="en">Compare</span></button>
+        <p id="meeting" role="status"></p>
+      </div>
+      <button id="journey" type="button" hidden></button>
     </figcaption>
   </figure>
   <details>
@@ -308,11 +335,83 @@
   const languageButton = document.querySelector('button')
   const visits = document.getElementById('visits')
   const places = [...document.querySelectorAll('#stops > g')]
+  const journey = document.getElementById('journey')
+  const walk = document.getElementById('walk')
+  const pin = document.getElementById('pin')
+  const compare = document.getElementById('compare')
+  const meeting = document.getElementById('meeting')
+  const stops = [
+    ['bakery', 'パン屋', 'Bakery'],
+    ['bridge', '橋', 'Bridge'],
+    ['pole', '電柱', 'Pole'],
+    ['gate', '公園の入口', 'Park gate'],
+    ['swings', 'ブランコ', 'Swings']
+  ]
+  let mine
+  function stopDots(place) {
+    return [...(document.getElementById('stop-' + place)?.querySelectorAll('circle') ?? [])]
+  }
+  function story() {
+    const ja = root.lang === 'ja'
+    journey.textContent = walk.hidden ? (ja ? '散歩してみる' : 'Take a walk') : (ja ? '地図に戻る' : 'Back to map')
+    for (const button of document.querySelectorAll('#places button')) {
+      button.setAttribute('aria-pressed', String(mine?.[0] === button.id))
+      button.textContent = stops.find(([id]) => button.id === id)[ja ? 1 : 2]
+    }
+    const reveal = root.classList.contains('reveal')
+    compare.hidden = !mine || reveal
+    meeting.textContent = ''
+    if (!mine) return
+    const label = mine[ja ? 1 : 2]
+    const count = stopDots(mine[0]).length
+    const question = count === 7
+      ? (ja ? '同じ場所で、違う何を読んでいたんだろう。' : 'Same place. What did each of you read there?')
+      : count === 0
+      ? (ja ? 'あなたのために、犬が待つ番。' : 'For once, the dog waits for you.')
+      : (ja ? '犬が七日通った電柱で、今度は何を探そう。' : 'The dog paused at the pole all seven days. What would you look for there?')
+    meeting.textContent = ja
+      ? '◇ あなたは' + label + '。' + (reveal ? '犬はここで' + count + '回。' + question : '')
+      : '◇ Your stop: ' + label + '.' + (reveal ? ' Dog: ' + count + (count === 1 ? ' stop. ' : ' stops. ') + question : '')
+  }
+  function toggleWalk(active) {
+    mine = null
+    pin.removeAttribute('transform')
+    walk.hidden = !active
+    root.classList.toggle('walking', active)
+    root.classList.remove('reveal')
+    story()
+  }
+  for (const place of stops) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.id = place[0]
+    button.onclick = () => {
+      mine = place
+      const dots = stopDots(place[0])
+      // Mark the centre of the cluster. The visitor alone may stop at the swings.
+      const mean = axis => dots.reduce((sum, dot) => sum + Number(dot.getAttribute(axis)), 0) / dots.length
+      const point = dots.length ? [mean('cx'), mean('cy')] : [604, 148]
+      pin.setAttribute('transform', 'translate(' + point.join(' ') + ')')
+      root.classList.remove('reveal')
+      story()
+    }
+    document.getElementById('places').append(button)
+  }
+  journey.hidden = false
+  journey.onclick = () => {
+    toggleWalk(walk.hidden)
+    if (!walk.hidden) document.querySelector('#places button').focus()
+  }
+  compare.onclick = () => {
+    root.classList.add('reveal')
+    document.getElementById(mine[0]).focus()
+    story()
+  }
   function filterStops() {
     const min = visits.valueAsNumber
     let count = 0
     for (const place of places) {
-      const show = place.childElementCount >= min
+      const show = place.querySelectorAll('circle').length >= min
       place.style.display = show ? '' : 'none'
       if (show) count++
     }
@@ -324,12 +423,14 @@
   }
   function setLanguage(language) {
     root.lang = language
+    story()
     filterStops()
     languageButton.lang = language === 'ja' ? 'en' : 'ja'
     languageButton.textContent = language === 'ja' ? 'English' : '日本語'
     document.title = document.querySelector('h1 [lang="' + language + '"]').textContent
   }
   function readView() {
+    toggleWalk(false)
     const view = /^#(ja|en)(?:-(route|pauses))?(?:-([2-7]))?$/.exec(location.hash)
     visits.value = view?.[3] ?? '1'
     setLanguage(view?.[1] ?? 'ja')

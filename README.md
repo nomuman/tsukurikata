@@ -22,6 +22,8 @@ Tsukurikata is an [Agent Skill](https://agentskills.io/) for turning one observa
 
 Download [the map](examples/walk.html), open it and choose **English**. Slide **Stops per place** to seven, then choose **Both**. The URL keeps the language, layer and filter. The town is fictional. The map works offline without location access.
 
+Choose **Take a walk** to hide the red dots. Pick one place to stop, then compare your blue diamond with the dog’s entire week. Try the swings. Your choice never enters the URL, and **Back to map** restores the filter.
+
 <details>
 <summary><strong>Try it with two sheets of paper</strong></summary>
 
