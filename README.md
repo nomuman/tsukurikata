@@ -4,6 +4,8 @@
 
 [Save the map](https://github.com/nomuman/tsukurikata/raw/refs/heads/main/examples/walk.html), open it offline, select **English**, then **Take a walk**. If you could pause just once, where would you stop? Choose first. Then see where the dog spent its week.
 
+Back on the map, try **Only stops that happened once**. The most familiar spot disappears. Pick it again to return to your previous filter.
+
 > My dog stops at the same utility pole every morning.
 >
 > **I see the same pole. My dog might be reading a new edition of the paper.**

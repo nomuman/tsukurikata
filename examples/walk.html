@@ -111,6 +111,11 @@
   #meeting { font-size: 1.1rem; font-weight: 600 }
   #compare,#meeting { margin-top: .8rem }
   #journey { margin-top: .5rem }
+  #once { margin-bottom: .3rem; white-space: normal; text-align: start }
+  #once[aria-pressed=true]::before { content: "✓ " }
+  main:has(#route:checked) :is(#once, #rare),
+  .rare .frequency:not([hidden]), .rare #caption :is(.dots, .together),
+  html:not(.rare) #rare { display: none }
 </style>
 </head>
 <body>
@@ -299,7 +304,16 @@
         <input id="visits" type="range" min="1" max="7" value="1">
         <output for="visits" id="count"></output>
       </div>
+      <button type="button" id="once" hidden aria-pressed="false">
+        <span lang="ja">一度きりの場所だけ</span><span lang="en">Only stops that happened once</span>
+      </button>
       <div aria-live="polite" aria-atomic="true">
+        <div id="rare">
+          <strong lang="ja">一度だけ、四か所。電柱の赤が消えた。</strong>
+          <strong lang="en">Four stops, once each. The red at the pole is gone.</strong>
+          <p lang="ja">曲がり角、橋の先、公園の入口、道の終わり。明日また止まるとしたら、どこだろう。</p>
+          <p lang="en">The corner, just past the bridge, the park gate, the end of the road. Which one might bring the dog back tomorrow?</p>
+        </div>
         <div class="street">
           <strong lang="ja">パン屋、橋、公園。犬はどこで止まった？</strong>
           <strong lang="en">Bakery, bridge, park. Where did the dog stop?</strong>
@@ -335,6 +349,7 @@
   const languageButton = document.querySelector('button')
   const visits = document.getElementById('visits')
   const places = [...document.querySelectorAll('#stops > g')]
+  const once = document.getElementById('once')
   const journey = document.getElementById('journey')
   const walk = document.getElementById('walk')
   const pin = document.getElementById('pin')
@@ -411,7 +426,8 @@
     const min = visits.valueAsNumber
     let count = 0
     for (const place of places) {
-      const show = place.querySelectorAll('circle').length >= min
+      const total = place.querySelectorAll('circle').length
+      const show = root.classList.contains('rare') ? total === 1 : total >= min
       place.style.display = show ? '' : 'none'
       if (show) count++
     }
@@ -431,7 +447,9 @@
   }
   function readView() {
     toggleWalk(false)
-    const view = /^#(ja|en)(?:-(route|pauses))?(?:-([2-7]))?$/.exec(location.hash)
+    const view = /^#(ja|en)(?:-(route|pauses))?(?:-([2-7]))?(-once)?$/.exec(location.hash)
+    root.classList.toggle('rare', Boolean(view?.[4]))
+    once.setAttribute('aria-pressed', String(Boolean(view?.[4])))
     visits.value = view?.[3] ?? '1'
     setLanguage(view?.[1] ?? 'ja')
     document.getElementById(view?.[2] ?? (location.hash ? 'both' : 'pauses')).checked = true
@@ -440,10 +458,18 @@
     const layer = document.querySelector('input:checked').id
     const suffix = layer === 'both' ? '' : '-' + layer
     const filter = visits.value === '1' ? '' : '-' + visits.value
-    history.replaceState(null, '', '#' + root.lang + suffix + filter)
+    const mode = root.classList.contains('rare') ? '-once' : ''
+    history.replaceState(null, '', '#' + root.lang + suffix + filter + mode)
   }
 
   readView()
+  once.hidden = false
+  once.onclick = () => {
+    const active = root.classList.toggle('rare')
+    once.setAttribute('aria-pressed', String(active))
+    filterStops()
+    saveView()
+  }
   document.querySelector('.frequency').hidden = false
   visits.addEventListener('input', () => { filterStops(); saveView() })
   window.addEventListener('hashchange', readView)
