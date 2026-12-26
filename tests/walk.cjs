@@ -49,3 +49,38 @@ for (const engine of [chromium, webkit]) {
     assert(await plain.locator("#scenery").isVisible());
   });
 }
+
+for (const engine of [chromium, webkit]) {
+  test(`${engine.name()} compares a human pause with the dog's week without recording it`, async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ offline: true, viewport: { width: 320, height: 680 } });
+    page.setDefaultTimeout(4000);
+    await page.goto(map + "#en-pauses-7");
+    const before = page.url();
+    await page.getByRole("button", { name: "Take a walk" }).click();
+    assert.ok(await page.locator("#scenery").isVisible());
+    assert.ok(await page.locator("#stops").isHidden());
+    for (const [place, count] of [["Bridge", 2], ["Swings", 0], ["Pole", 7]]) {
+      await page.getByRole("button", { name: place, exact: true }).press("Enter");
+      assert.ok(await page.locator("#pin").isVisible());
+      assert.ok(await page.locator("#stops").isHidden());
+      await page.getByRole("button", { name: "Compare" }).press("Enter");
+      assert.equal(await page.locator("#stops circle:visible").count(), 20);
+      assert.match(await page.locator("#meeting").innerText(), new RegExp(count + " stops"));
+      assert.equal(page.url(), before);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    }
+    await page.getByRole("button", { name: "日本語" }).click();
+    assert.match(await page.locator("#meeting").innerText(), /7回/);
+    await page.getByRole("button", { name: "地図に戻る" }).click();
+    assert.ok(await page.locator("#pin").isHidden());
+    assert.equal(await page.locator("#stops circle:visible").count(), 7);
+    assert.equal(page.url(), map + "#ja-pauses-7");
+    await page.getByRole("button", { name: "散歩してみる" }).click();
+    assert.ok(await page.locator("#pin").isHidden());
+    await page.reload();
+    assert.equal(await page.locator("#stops circle:visible").count(), 7);
+    assert.equal(await page.evaluate(() => localStorage.length), 0);
+  });
+}
