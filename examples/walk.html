@@ -115,6 +115,8 @@
   #once[aria-pressed=true]::before { content: "✓ " }
   main:has(#route:checked) :is(#once, #rare),
   .rare .frequency:not([hidden]), .rare #caption :is(.dots, .together),
+  main:has(#pauses:checked) .rare-reveal,
+  main:has(#both:checked) .rare-hint,
   html:not(.rare) #rare { display: none }
 </style>
 </head>
@@ -309,10 +311,18 @@
       </button>
       <div aria-live="polite" aria-atomic="true">
         <div id="rare">
-          <strong lang="ja">一度だけ、四か所。電柱の赤が消えた。</strong>
-          <strong lang="en">Four stops, once each. The red at the pole is gone.</strong>
-          <p lang="ja">曲がり角、橋の先、公園の入口、道の終わり。明日また止まるとしたら、どこだろう。</p>
-          <p lang="en">The corner, just past the bridge, the park gate, the end of the road. Which one might bring the dog back tomorrow?</p>
+          <div class="rare-hint">
+            <strong lang="ja">一度きりの四つの点。ここはどこだろう。</strong>
+            <p lang="ja">「重ねる」で道を戻してみよう。</p>
+            <strong lang="en">Four dots, once each. Where are they?</strong>
+            <p lang="en">Choose Both to bring the streets back.</p>
+          </div>
+          <div class="rare-reveal">
+            <strong lang="ja">一度だけ、四か所。電柱の赤が消えた。</strong>
+            <strong lang="en">Four stops, once each. The red at the pole is gone.</strong>
+            <p lang="ja">曲がり角、橋の先、公園の入口、道の終わり。明日また止まるとしたら、どこだろう。</p>
+            <p lang="en">The corner, just past the bridge, the park gate, the end of the road. Which one might bring the dog back tomorrow?</p>
+          </div>
         </div>
         <div class="street">
           <strong lang="ja">パン屋、橋、公園。犬はどこで止まった？</strong>

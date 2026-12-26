@@ -91,7 +91,13 @@ for (const engine of [chromium, webkit]) {
     t.after(() => browser.close());
     const page = await browser.newPage({ offline: true, viewport: { width: 320, height: 720 } });
     page.setDefaultTimeout(3500);
-    await page.goto(map + "#ja-7");
+    await page.goto(map + "#ja-pauses-7");
+    await page.locator("#once").click();
+    assert.match(await page.innerText("#rare"), /重ねる/);
+    assert.doesNotMatch(await page.innerText("#rare"), /電柱|公園/);
+    await page.locator("#both").check();
+    assert.match(await page.innerText("#rare"), /電柱/);
+    await page.locator("#once").click();
     await page.getByRole("button", {name: "一度きりの場所だけ"}).press("Enter");
     assert.deepEqual(await page.locator("#stops g:visible").evaluateAll(rows => rows.map(row => row.id)),
                      ["stop-turn", "stop-far", "stop-gate", "stop-end"]);
@@ -101,7 +107,12 @@ for (const engine of [chromium, webkit]) {
     assert.ok(await page.locator("#rare").isHidden());
     await page.locator("#both").check();
     await page.getByRole("button", {name: "English"}).click();
+    await page.locator("#pauses").check();
+    assert.match(await page.innerText("#rare"), /Choose Both/);
+    assert.doesNotMatch(await page.innerText("#rare"), /pole|park/);
+    await page.locator("#both").check();
     await page.reload();
+    assert.match(await page.innerText("#rare"), /pole/);
     assert.equal(await page.locator("#stops circle:visible").count(), 4);
     assert.ok(await page.getByRole("button", {name: /Only stops/, pressed: true}).isVisible());
     await page.locator("#journey").click();
