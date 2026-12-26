@@ -20,7 +20,7 @@ Tsukurikata is an [Agent Skill](https://agentskills.io/) for turning one observa
 
 ![Seven walks on the same map. Red dots cluster around a utility pole just before the park.](examples/walk.png)
 
-Download [the map](examples/walk.html), open it and choose **English** → **Stops**. The URL keeps the language and layer. The town is fictional. The map works offline without location access.
+Download [the map](examples/walk.html), open it and choose **English**. Slide **Stops per place** to seven, then choose **Both**. The URL keeps the language, layer and filter. The town is fictional. The map works offline without location access.
 
 <details>
 <summary><strong>Try it with two sheets of paper</strong></summary>
