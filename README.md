@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md) · [Install](#install) · [How it works](skills/tsukurikata/SKILL.md) · [Contribute](CONTRIBUTING.md)
 
+[Save the map](https://github.com/nomuman/tsukurikata/raw/refs/heads/main/examples/walk.html), open it offline, select **English**, then **Take a walk**. If you could pause just once, where would you stop? Choose first. Then see where the dog spent its week.
+
 > My dog stops at the same utility pole every morning.
 >
 > **I see the same pole. My dog might be reading a new edition of the paper.**
@@ -20,9 +22,7 @@ Tsukurikata is an [Agent Skill](https://agentskills.io/) for turning one observa
 
 ![Seven walks on the same map. Red dots cluster around a utility pole just before the park.](examples/walk.png)
 
-Download [the map](examples/walk.html), open it and choose **English**. Slide **Stops per place** to seven, then choose **Both**. The URL keeps the language, layer and filter. The town is fictional. The map works offline without location access.
-
-Choose **Take a walk** to hide the red dots. Pick one place to stop, then compare your blue diamond with the dog’s entire week. Try the swings. Your choice never enters the URL, and **Back to map** restores the filter.
+Choose **Back to map**. Slide **Stops per place** to seven, then choose **Both**. The URL keeps the language, layer and filter. Your choice stays out of the URL. The town is fictional. No location access is needed.
 
 <details>
 <summary><strong>Try it with two sheets of paper</strong></summary>
